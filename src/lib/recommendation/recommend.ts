@@ -28,6 +28,17 @@ function buildReasons(
   } else if (moodScore >= 60) {
     reasons.push(`Close to what you're in the mood for`);
   }
+
+  if (input.cuisine && input.cuisine !== "any" && (meal.cuisine ?? "Nigerian") === input.cuisine) {
+    reasons.push(`From the ${input.cuisine} menu`);
+  } else if (input.cuisine && input.cuisine !== "any") {
+    reasons.push(`No exact ${input.cuisine} option fit, so here is the closest match`);
+  }
+  if (input.maxCookingTimeMinutes && meal.cookingTimeMinutes <= input.maxCookingTimeMinutes) {
+    reasons.push(`Ready within ${input.maxCookingTimeMinutes} minutes`);
+  } else if (input.maxCookingTimeMinutes && meal.cookingTimeMinutes > input.maxCookingTimeMinutes) {
+    reasons.push("No exact time match was available, so we picked the closest option");
+  }
   
   // Budget
   if (input.budget > 0) {
@@ -41,7 +52,7 @@ function buildReasons(
       );
     }
   }
-  
+
   // Ingredients
   if (input.ingredients.length === 0) {
     reasons.push("You don't need much to pull this off — easy to shop for");
@@ -57,7 +68,7 @@ function buildReasons(
     reasons.push("It's one of the best options available with what you told us");
   }
   
-  return reasons.slice(0, 3);
+  return reasons.slice(0, 4);
 }
 
 /** Score + sort every meal for the given input. Deterministic. */
@@ -75,6 +86,20 @@ export function rankMeals(input: RecommendationInput): RecommendationResult[] {
     );
     if (within.length > 0) eligible = within;
   }
+
+  const cuisineAndTime = eligible.filter(({ meal }) =>
+    (!input.cuisine || input.cuisine === "any" || (meal.cuisine ?? "Nigerian") === input.cuisine) &&
+    (!input.maxCookingTimeMinutes || meal.cookingTimeMinutes <= input.maxCookingTimeMinutes)
+  );
+  const cuisineOnly = eligible.filter(({ meal }) =>
+    !input.cuisine || input.cuisine === "any" || (meal.cuisine ?? "Nigerian") === input.cuisine
+  );
+  const timeOnly = eligible.filter(({ meal }) =>
+    !input.maxCookingTimeMinutes || meal.cookingTimeMinutes <= input.maxCookingTimeMinutes
+  );
+  if (cuisineAndTime.length) eligible = cuisineAndTime;
+  else if (cuisineOnly.length) eligible = cuisineOnly;
+  else if (timeOnly.length) eligible = timeOnly;
   
   return eligible
     .sort((a, b) => {
@@ -83,7 +108,9 @@ export function rankMeals(input: RecommendationInput): RecommendationResult[] {
     })
     .map((s) => {
       const partial = { ...s };
-      const closeMatch = s.budgetScore < 50 || s.ingredientScore < 40;
+      const cuisineMatched = !input.cuisine || input.cuisine === "any" || (s.meal.cuisine ?? "Nigerian") === input.cuisine;
+      const timeMatched = !input.maxCookingTimeMinutes || s.meal.cookingTimeMinutes <= input.maxCookingTimeMinutes;
+      const closeMatch = s.budgetScore < 50 || s.ingredientScore < 40 || !cuisineMatched || !timeMatched;
       return {
         ...partial,
         reasons: buildReasons(partial, input),

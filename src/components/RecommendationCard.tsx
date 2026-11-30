@@ -54,6 +54,7 @@ export function RecommendationCard({
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
+          <MatchBadge label={meal.cuisine ?? "Nigerian"} />
           {result.moodScore >= 70 && <MatchBadge label="Mood match" />}
           {inputBudget > 0 && result.budgetScore >= 50 && (
             <MatchBadge label="Budget match" />

@@ -7,13 +7,13 @@ const config: Config = {
     extend: {
       colors: {
         tomato: {
-          DEFAULT: "#D94F3D",
-          dark: "#B93E2E",
-          light: "#E8735F",
+          DEFAULT: "#EA4E20",
+          dark: "#C43F16",
+          light: "#FF7A2F",
         },
-        cream: "#FFF8EE",
-        gold: "#F4B942",
-        charcoal: "#1F1F1F",
+        cream: "#FFF8E8",
+        gold: "#F2AC00",
+        charcoal: "#35180D",
         leaf: "#5E8C61",
       },
       fontFamily: {

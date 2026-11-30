@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 export function Header() {
@@ -12,10 +13,10 @@ export function Header() {
       <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
         <Link
           href="/"
-          className="font-display text-lg font-extrabold tracking-tight text-charcoal focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tomato/30 rounded-lg"
+          className="rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tomato/30"
           onClick={() => setOpen(false)}
         >
-          Wetin I Go <span className="text-tomato">Chop?</span>
+          <Image src="/brand/wetin-i-go-chop-logo.webp" alt="Wetin I Go Chop? — You tell us. We choose. You chop." width={1536} height={1024} priority className="h-[54px] w-[81px] object-contain sm:h-[64px] sm:w-[96px]" />
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-charcoal/70 md:flex">

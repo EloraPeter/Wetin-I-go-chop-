@@ -5,6 +5,8 @@ export type RecommendationInput = {
   mood: string;
   budget: number;
   ingredients: string[];
+  cuisine?: string;
+  maxCookingTimeMinutes?: number;
 };
 
 export type RecommendationResult = {
