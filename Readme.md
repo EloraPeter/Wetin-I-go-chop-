@@ -4,6 +4,8 @@
 
 A Nigeria-first food **decision** app. You're hungry, you don't know what to eat, and you don't want to think about it. Tell us your vibe, your budget and what's in your kitchen — we'll pick something.
 
+The supplied logo is used in the site header and footer. The app theme follows the supplied cream, brown, orange, and gold palette, and a matching pot mark is used as the browser favicon. Original brand assets are in [`public/brand`](public/brand/).
+
 ---
 
 ## What was built
@@ -16,7 +18,7 @@ An MVP responsive web app with three screens:
 | `/recommend` | 3-step questionnaire: mood → budget → ingredients                        |
 | `/result`    | The recommendation: meal, why we picked it, cost, time, recipe, try again |
 
-**Core loop:** mood + budget + ingredients → deterministic scoring → ranked meal → explanation → recipe → *Try another meal* (inputs preserved).
+**Core loop:** mood + budget + ingredients + optional cuisine/time preferences → deterministic scoring → ranked meal → explanation → recipe → *Try another meal* (inputs preserved).
 
 ---
 
@@ -47,7 +49,7 @@ src/
 │   ├── RecipeSteps.tsx
 │   └── MealVisual.tsx
 ├── data/
-│   ├── meals.ts        # 50 meals (Nigeria-first)
+│   ├── meals.ts        # 62 meals (Nigeria-first, with global variety)
 │   ├── moods.ts        # Mood taxonomy + friendly labels
 │   └── ingredients.ts  # Canonical names, aliases, pantry weights
 ├── lib/recommendation/
@@ -182,8 +184,9 @@ Run through these against `/recommend`:
 ## Known limitations
 
 - Costs are estimates for a single homemade serving, not live market prices. The UI labels them "Estimated cost" deliberately.
-- The dataset is 50 meals, hardcoded in TypeScript. No database, no CMS.
-- `mealTimes` exists on every meal but is not used in scoring — reserved for V2 (time-based recommendations).
+- The dataset is 62 meals, hardcoded in TypeScript. No database or CMS yet.
+- Cuisine and cooking-time are optional preferences. When no exact combination is available, the recommender relaxes a preference and tells the user.
+- `mealTimes` exists on every meal but is not used in scoring yet.
 - Ingredient normalization covers common Nigerian aliases but is not exhaustive.
 - Food visuals are emoji-based gradient cards rather than photographs — zero external assets, zero broken images, fast load.
 - No accounts, no persistence beyond the browser session (sessionStorage).

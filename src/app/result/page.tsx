@@ -11,7 +11,7 @@ import { recommendMeal } from "@/lib/recommendation/recommend";
 
 export default function ResultPage() {
   const router = useRouter();
-  const { mood, budget, ingredients, seen, result, setResult, markSeen } =
+  const { mood, budget, ingredients, cuisine, maxCookingTime, seen, result, setResult, markSeen } =
   useSession();
   
   const [accepted, setAccepted] = useState(false);
@@ -30,18 +30,18 @@ export default function ResultPage() {
   // Safety net: inputs exist but no result was computed (e.g. hard refresh).
   useEffect(() => {
     if (mood && budget && !result) {
-      const rec = recommendMeal({ mood, budget, ingredients }, seen);
+      const rec = recommendMeal({ mood, budget, ingredients, cuisine, maxCookingTimeMinutes: maxCookingTime }, seen);
       if (rec) setResult(rec);
       else setMissingInput(true);
     }
-  }, [mood, budget, ingredients, seen, result, setResult]);
+  }, [mood, budget, ingredients, cuisine, maxCookingTime, seen, result, setResult]);
   
   const handleTryAnother = useCallback(() => {
     if (!result) return;
     setAccepted(false);
     
     const nextSeen = [...seen, result.meal.id];
-    const next = recommendMeal({ mood, budget, ingredients }, nextSeen);
+    const next = recommendMeal({ mood, budget, ingredients, cuisine, maxCookingTimeMinutes: maxCookingTime }, nextSeen);
     
     if (!next) return;
     
@@ -54,7 +54,7 @@ export default function ResultPage() {
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [result, seen, mood, budget, ingredients, markSeen, setResult]);
+  }, [result, seen, mood, budget, ingredients, cuisine, maxCookingTime, markSeen, setResult]);
   
   if (missingInput) {
     return (

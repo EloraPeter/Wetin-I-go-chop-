@@ -13,6 +13,7 @@ import { LoadingState } from "@/components/LoadingState";
 import { Button } from "@/components/Button";
 import { recommendMeal } from "@/lib/recommendation/recommend";
 import { normalizeIngredient } from "@/data/ingredients";
+import { MEALS } from "@/data/meals";
 
 const TOTAL_STEPS = 3;
 
@@ -22,9 +23,13 @@ export default function RecommendPage() {
     mood,
     budget,
     ingredients,
+    cuisine,
+    maxCookingTime,
     seen,
     setMood,
     setBudget,
+    setCuisine,
+    setMaxCookingTime,
     addIngredient,
     removeIngredient,
     clearIngredients,
@@ -56,7 +61,7 @@ export default function RecommendPage() {
   }, []);
   
   const onLoadingDone = useCallback(() => {
-    const recommendation = recommendMeal({ mood, budget, ingredients }, seen);
+    const recommendation = recommendMeal({ mood, budget, ingredients, cuisine, maxCookingTimeMinutes: maxCookingTime }, seen);
     if (!recommendation) {
       setLoading(false);
       router.push("/result");
@@ -64,7 +69,7 @@ export default function RecommendPage() {
     }
     setResult(recommendation);
     router.push("/result");
-  }, [mood, budget, ingredients, seen, setResult, router]);
+  }, [mood, budget, ingredients, cuisine, maxCookingTime, seen, setResult, router]);
   
   if (loading) {
     return (
@@ -172,6 +177,27 @@ export default function RecommendPage() {
                 onRemove={removeIngredient}
                 onClearAll={clearIngredients}
               />
+            </div>
+
+            <div className="mt-7 grid gap-4 rounded-2xl border border-charcoal/8 bg-white p-5 shadow-soft sm:grid-cols-2">
+              <label className="grid gap-2 text-sm font-semibold text-charcoal">
+                Cuisine or food style
+                <select value={cuisine} onChange={(event) => setCuisine(event.target.value)} className="min-h-12 rounded-xl border border-charcoal/15 bg-white px-3 text-base font-medium">
+                  <option value="any">Surprise me — any style</option>
+                  {[...new Set(MEALS.map((meal) => meal.cuisine ?? "Nigerian"))].sort().map((style) => <option key={style} value={style}>{style}</option>)}
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm font-semibold text-charcoal">
+                Time available
+                <select value={maxCookingTime} onChange={(event) => setMaxCookingTime(Number(event.target.value))} className="min-h-12 rounded-xl border border-charcoal/15 bg-white px-3 text-base font-medium">
+                  <option value={0}>No time limit</option>
+                  <option value={20}>20 minutes or less</option>
+                  <option value={30}>30 minutes or less</option>
+                  <option value={45}>45 minutes or less</option>
+                  <option value={60}>1 hour or less</option>
+                </select>
+              </label>
+              <p className="sm:col-span-2 text-xs leading-relaxed text-charcoal/55">These are preferences, so we’ll still offer the closest meal if the exact combination isn’t available.</p>
             </div>
 
             {ingredients.length === 0 && (

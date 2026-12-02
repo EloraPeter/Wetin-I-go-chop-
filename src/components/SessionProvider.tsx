@@ -16,10 +16,14 @@ type SessionValue = {
   mood: string;
   budget: number;
   ingredients: string[];
+  cuisine: string;
+  maxCookingTime: number;
   seen: string[];
   result: RecommendationResult | null;
   setMood: (m: string) => void;
   setBudget: (b: number) => void;
+  setCuisine: (c: string) => void;
+  setMaxCookingTime: (minutes: number) => void;
   setIngredients: (i: string[]) => void;
   addIngredient: (i: string) => void;
   removeIngredient: (i: string) => void;
@@ -36,6 +40,8 @@ type Persisted = {
   mood: string;
   budget: number;
   ingredients: string[];
+  cuisine?: string;
+  maxCookingTime?: number;
   seen: string[];
 };
 
@@ -43,6 +49,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [mood, setMoodState] = useState("");
   const [budget, setBudgetState] = useState(0);
   const [ingredients, setIngredientsState] = useState < string[] > ([]);
+  const [cuisine, setCuisineState] = useState('any');
+  const [maxCookingTime, setMaxCookingTimeState] = useState(0);
   const [seen, setSeen] = useState < string[] > ([]);
   const [result, setResultState] = useState < RecommendationResult | null > (null);
   const [hydrated, setHydrated] = useState(false);
@@ -56,6 +64,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (parsed.mood) setMoodState(parsed.mood);
         if (typeof parsed.budget === "number") setBudgetState(parsed.budget);
         if (Array.isArray(parsed.ingredients)) setIngredientsState(parsed.ingredients);
+        if (typeof parsed.cuisine === 'string') setCuisineState(parsed.cuisine);
+        if (typeof parsed.maxCookingTime === 'number') setMaxCookingTimeState(parsed.maxCookingTime);
         if (Array.isArray(parsed.seen)) setSeen(parsed.seen);
       }
     } catch {
@@ -68,12 +78,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      const payload: Persisted = { mood, budget, ingredients, seen };
+      const payload: Persisted = { mood, budget, ingredients, cuisine, maxCookingTime, seen };
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // storage unavailable — non-fatal
     }
-  }, [mood, budget, ingredients, seen, hydrated]);
+  }, [mood, budget, ingredients, cuisine, maxCookingTime, seen, hydrated]);
   
   const addIngredient = useCallback((raw: string) => {
     setIngredientsState((prev) => (prev.includes(raw) ? prev : [...prev, raw]));
@@ -88,10 +98,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       mood,
       budget,
       ingredients,
+      cuisine,
+      maxCookingTime,
       seen,
       result,
       setMood: setMoodState,
       setBudget: setBudgetState,
+      setCuisine: setCuisineState,
+      setMaxCookingTime: setMaxCookingTimeState,
       setIngredients: setIngredientsState,
       addIngredient,
       removeIngredient,
@@ -102,11 +116,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setMoodState("");
         setBudgetState(0);
         setIngredientsState([]);
+        setCuisineState('any');
+        setMaxCookingTimeState(0);
         setSeen([]);
         setResultState(null);
       },
     }),
-    [mood, budget, ingredients, seen, result, addIngredient, removeIngredient]
+    [mood, budget, ingredients, cuisine, maxCookingTime, seen, result, addIngredient, removeIngredient]
   );
   
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

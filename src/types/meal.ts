@@ -11,6 +11,7 @@ export type Meal = {
   difficulty: Difficulty;
   moods: string[];
   mealTimes: string[];
+  cuisine?: string;
   instructions: string[];
   imageUrl?: string;
 };

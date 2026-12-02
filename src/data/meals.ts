@@ -2,13 +2,14 @@
 import type { Meal } from "@/types/meal";
 
 /**
- * Initial MVP dataset — ~50 Nigeria-first meals.
+ * Nigeria-first menu with 62 meals across local and international-inspired choices.
  * Costs are rough estimates for a single serving (homemade), not live market prices.
  */
 export const MEALS: Meal[] = [
   // ───────────── RICE ─────────────
   {
     id: "egg-fried-rice",
+    cuisine: "Nigerian",
     name: "Egg Fried Rice",
     description: "Rice tossed with egg, onion and pepper. Fast, filling and forgiving.",
     ingredients: ["rice", "egg", "onion", "pepper", "carrot", "oil", "seasoning"],
@@ -27,6 +28,7 @@ export const MEALS: Meal[] = [
   },
   {
     id: "simple-jollof-rice",
+    cuisine: "Nigerian",
     name: "Simple Jollof Rice",
     description: "The classic. Smoky tomato rice that always delivers.",
     ingredients: ["rice", "tomato", "pepper", "onion", "oil", "seasoning", "curry"],
@@ -45,6 +47,7 @@ export const MEALS: Meal[] = [
   },
   {
     id: "tomato-rice",
+    cuisine: "Nigerian",
     name: "Tomato Rice",
     description: "A lighter, faster cousin of jollof. Bright and tangy.",
     ingredients: ["rice", "tomato", "onion", "pepper", "oil", "seasoning"],
@@ -63,6 +66,7 @@ export const MEALS: Meal[] = [
   },
   {
     id: "rice-and-egg-sauce",
+    cuisine: "Nigerian",
     name: "Rice and Egg Sauce",
     description: "Plain rice with a rich tomato-egg sauce. Comfort in a plate.",
     ingredients: ["rice", "egg", "tomato", "onion", "pepper", "oil"],
@@ -81,6 +85,7 @@ export const MEALS: Meal[] = [
   },
   {
     id: "rice-and-beans",
+    cuisine: "Nigerian",
     name: "Rice and Beans",
     description: "Half rice, half beans. Properly filling and properly cheap.",
     ingredients: ["rice", "beans", "onion", "pepper", "oil", "seasoning"],
@@ -99,6 +104,7 @@ export const MEALS: Meal[] = [
   },
   {
     id: "coconut-rice",
+    cuisine: "Nigerian",
     name: "Coconut Rice",
     description: "Rice cooked in coconut milk. Rich, fragrant, a little bit special.",
     ingredients: ["rice", "coconut", "onion", "pepper", "seasoning", "oil"],
@@ -912,6 +918,105 @@ export const MEALS: Meal[] = [
       "Steam for 40 minutes.",
       "Serve with warm pap.",
     ],
+  },
+  {
+    id: "waakye-style-beans-rice",
+    name: "Waakye-Style Rice and Beans",
+    description: "A Ghana-inspired one-pot rice and beans plate with a simple tomato relish.",
+    ingredients: ["rice", "beans", "tomato", "onion", "pepper", "oil"],
+    estimatedCostNgn: 1900, cookingTimeMinutes: 55, difficulty: "easy",
+    moods: ["comforting", "hungry", "budget"], mealTimes: ["lunch", "dinner"], cuisine: "Ghanaian inspired",
+    instructions: ["Cook the beans until nearly soft.", "Add washed rice and enough water to finish cooking.", "Season to taste and cook until tender.", "Fry chopped tomato, onion and pepper into a quick relish.", "Serve the rice and beans with the relish."],
+  },
+  {
+    id: "kenyan-githeri",
+    name: "Githeri-Style Maize and Beans",
+    description: "A filling Kenyan-inspired mix of maize, beans and vegetables.",
+    ingredients: ["maize", "beans", "potato", "tomato", "onion", "oil"],
+    estimatedCostNgn: 1800, cookingTimeMinutes: 50, difficulty: "easy",
+    moods: ["comforting", "hungry", "budget"], mealTimes: ["lunch", "dinner"], cuisine: "Kenyan inspired",
+    instructions: ["Cook maize and beans until tender, or use pre-cooked beans and sweetcorn to save time.", "Fry onion and tomato in a little oil.", "Add diced potato and a splash of water; cover until nearly soft.", "Stir in the maize and beans and simmer until hot.", "Season and serve."],
+  },
+  {
+    id: "south-african-beans-pap",
+    name: "Chakalaka Beans with Pap",
+    description: "A simple South African-inspired tomato and bean relish served with soft pap.",
+    ingredients: ["beans", "tomato", "carrot", "onion", "pepper", "maize flour"],
+    estimatedCostNgn: 1700, cookingTimeMinutes: 35, difficulty: "easy",
+    moods: ["comforting", "spicy", "budget"], mealTimes: ["lunch", "dinner"], cuisine: "South African inspired",
+    instructions: ["Fry onion, grated carrot and pepper until softened.", "Add chopped tomato and cook into a relish.", "Stir in cooked beans and simmer for 10 minutes.", "Whisk maize flour into boiling water until thick and smooth.", "Serve the beans with warm pap."],
+  },
+  {
+    id: "indian-lentil-dal-rice",
+    name: "Quick Lentil Dal and Rice",
+    description: "A gentle, budget-minded Indian-inspired lentil stew with rice.",
+    ingredients: ["red lentils", "rice", "tomato", "onion", "curry", "oil"],
+    estimatedCostNgn: 2100, cookingTimeMinutes: 35, difficulty: "easy",
+    moods: ["comforting", "tired", "budget"], mealTimes: ["lunch", "dinner"], cuisine: "Indian inspired",
+    instructions: ["Rinse the lentils and simmer until soft.", "Cook the rice in a separate pot.", "Fry onion with curry spice, then add chopped tomato.", "Stir the tomato mixture into the lentils and simmer briefly.", "Serve the dal over rice."],
+  },
+  {
+    id: "tomato-pasta",
+    name: "Tomato and Garlic Pasta",
+    description: "A quick Italian-inspired pantry pasta with a bright tomato sauce.",
+    ingredients: ["pasta", "tomato", "garlic", "onion", "oil"],
+    estimatedCostNgn: 1900, cookingTimeMinutes: 25, difficulty: "easy",
+    moods: ["quick", "tired", "comforting"], mealTimes: ["lunch", "dinner"], cuisine: "Italian inspired",
+    instructions: ["Boil pasta until just tender and reserve a little pasta water.", "Fry chopped onion and garlic in oil.", "Add chopped tomato and cook until saucy.", "Toss the pasta through the sauce with a splash of pasta water.", "Season and serve."],
+  },
+  {
+    id: "mexican-bean-tacos",
+    name: "Black Bean and Egg Wraps",
+    description: "A Mexican-inspired, easy-to-adapt bean filling tucked into wraps.",
+    ingredients: ["beans", "tortilla", "tomato", "onion", "egg", "pepper"],
+    estimatedCostNgn: 2400, cookingTimeMinutes: 25, difficulty: "easy",
+    moods: ["craving", "quick", "happy"], mealTimes: ["breakfast", "lunch"], cuisine: "Mexican inspired",
+    instructions: ["Warm cooked beans with chopped tomato, onion and pepper.", "Scramble an egg in a pan until fully cooked.", "Warm the wraps in a dry pan.", "Fill each wrap with beans and egg.", "Fold and serve."],
+  },
+  {
+    id: "thai-style-peanut-noodles",
+    name: "Peanut and Vegetable Noodles",
+    description: "A Thai-inspired noodle bowl with crunchy vegetables and a simple peanut sauce.",
+    ingredients: ["noodles", "peanut butter", "carrot", "cabbage", "soy sauce", "lime"],
+    estimatedCostNgn: 2300, cookingTimeMinutes: 20, difficulty: "easy",
+    moods: ["quick", "craving", "tired"], mealTimes: ["lunch", "dinner"], cuisine: "Thai inspired",
+    instructions: ["Cook noodles according to the packet and drain.", "Mix peanut butter, a little warm water, soy sauce and lime juice.", "Quickly stir-fry sliced carrot and cabbage.", "Add noodles and sauce; toss until coated and hot.", "Taste and adjust the lime or sauce before serving."],
+  },
+  {
+    id: "moroccan-chickpea-stew",
+    name: "Tomato Chickpea Stew",
+    description: "A Moroccan-inspired chickpea and tomato pot served with couscous or rice.",
+    ingredients: ["chickpeas", "tomato", "onion", "curry", "couscous", "oil"],
+    estimatedCostNgn: 2300, cookingTimeMinutes: 30, difficulty: "easy",
+    moods: ["comforting", "special", "budget"], mealTimes: ["lunch", "dinner"], cuisine: "North African inspired",
+    instructions: ["Fry onion in a little oil until soft.", "Add tomato and curry spice; cook into a thick sauce.", "Stir in cooked chickpeas and simmer for 15 minutes.", "Prepare couscous with hot water according to the packet, or serve with rice.", "Spoon the chickpea stew over the grain."],
+  },
+  {
+    id: "senegalese-yassa-style-chicken",
+    name: "Onion and Lemon Chicken with Rice",
+    description: "A Senegalese-inspired chicken and onion plate with a bright lemon finish.",
+    ingredients: ["chicken", "onion", "lemon", "rice", "mustard", "oil"],
+    estimatedCostNgn: 3200, cookingTimeMinutes: 50, difficulty: "medium",
+    moods: ["special", "comforting", "hungry"], mealTimes: ["lunch", "dinner"], cuisine: "Senegalese inspired",
+    instructions: ["Slice onions and mix with lemon juice and a little mustard.", "Brown chicken pieces in a pan until cooked through.", "Add the onion mixture and a splash of water; simmer until soft.", "Cook rice separately.", "Serve the chicken and onions over rice."],
+  },
+  {
+    id: "ethiopian-spiced-lentils",
+    name: "Berbere-Style Lentils",
+    description: "A mild-to-spicy Ethiopian-inspired lentil stew served with rice or flatbread.",
+    ingredients: ["lentils", "tomato", "onion", "garlic", "paprika", "rice"],
+    estimatedCostNgn: 2200, cookingTimeMinutes: 40, difficulty: "easy",
+    moods: ["spicy", "comforting", "budget"], mealTimes: ["lunch", "dinner"], cuisine: "Ethiopian inspired",
+    instructions: ["Rinse lentils and simmer in water until nearly tender.", "Fry onion and garlic with paprika and chili to your taste.", "Add tomato and cook until soft.", "Stir in lentils and simmer until thick and tender.", "Serve with rice or flatbread."],
+  },
+  {
+    id: "japanese-egg-rice-bowl",
+    name: "Ginger Egg and Rice Bowl",
+    description: "A Japanese-inspired quick bowl with soft egg, rice and ginger-seasoned vegetables.",
+    ingredients: ["rice", "egg", "carrot", "spring onion", "ginger", "soy sauce"],
+    estimatedCostNgn: 1900, cookingTimeMinutes: 25, difficulty: "easy",
+    moods: ["quick", "tired", "comforting"], mealTimes: ["lunch", "dinner"], cuisine: "Japanese inspired",
+    instructions: ["Cook rice until fluffy.", "Fry grated carrot and ginger briefly.", "Add beaten egg and stir until fully cooked.", "Season lightly with soy sauce.", "Spoon over rice and top with sliced spring onion."],
   },
 ];
 

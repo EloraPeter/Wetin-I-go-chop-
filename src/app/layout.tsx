@@ -21,11 +21,12 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Wetin I Go Chop? — Stop thinking. Start chopping.",
   description:
-    "Tell us how you're feeling, your budget, and what you've got. We'll figure out what you can eat. Nigeria-first food decision maker.",
+    "You tell us. We choose. You chop. Find a meal that fits your mood, budget, ingredients, cuisine, and time.",
+  icons: { icon: "/brand/wetin-i-go-chop-icon.svg", apple: "/brand/wetin-i-go-chop-logo.webp" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF8EE",
+  themeColor: "#FFF8E8",
   width: "device-width",
   initialScale: 1,
 };
